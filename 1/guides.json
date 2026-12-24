@@ -1,0 +1,538 @@
+[
+ {
+  "id": "day-1",
+  "day": 1,
+  "title": "Your name, perfectly",
+  "audio": "audio/day-1.mp3",
+  "duration": 1801.4,
+  "chapters": [
+   [
+    "Introduction",
+    0.0
+   ],
+   [
+    "The alphabet",
+    44.2
+   ],
+   [
+    "Numbers 0 to 100",
+    315.48
+   ],
+   [
+    "Pronouns, tu or vous",
+    648.58
+   ],
+   [
+    "Three verbs, être, avoir, s'appeler",
+    733.15
+   ],
+   [
+    "Greetings and politeness",
+    1020.96
+   ],
+   [
+    "Identity vocabulary",
+    1218.25
+   ],
+   [
+    "Exercise 1A, être, avoir or s'appeler",
+    1322.11
+   ],
+   [
+    "Exercise 1B, spell from memory",
+    1435.36
+   ],
+   [
+    "Exercise 1C, formal or informal",
+    1556.98
+   ],
+   [
+    "Exercise 1D, numbers",
+    1604.7
+   ],
+   [
+    "Exam role play",
+    1667.88
+   ]
+  ]
+ },
+ {
+  "id": "day-2",
+  "day": 2,
+  "title": "Who you are",
+  "audio": "audio/day-2.mp3",
+  "duration": 2383.9,
+  "chapters": [
+   [
+    "Introduction",
+    0.0
+   ],
+   [
+    "Warm-up from Day 1",
+    43.29
+   ],
+   [
+    "Regular verbs in E R",
+    129.76
+   ],
+   [
+    "To, in and from a place",
+    398.41
+   ],
+   [
+    "Masculine and feminine",
+    600.65
+   ],
+   [
+    "Countries and nationalities",
+    695.4
+   ],
+   [
+    "Jobs",
+    917.83
+   ],
+   [
+    "Numbers 70 to 99",
+    1089.77
+   ],
+   [
+    "Form words",
+    1275.57
+   ],
+   [
+    "Studies and work",
+    1484.69
+   ],
+   [
+    "Exercise 2A, verbs in E R",
+    1674.81
+   ],
+   [
+    "Exercise 2B, à, en, au or aux",
+    1776.54
+   ],
+   [
+    "Exercise 2C, make it feminine",
+    1867.41
+   ],
+   [
+    "Exercise 2D, big numbers",
+    1931.03
+   ],
+   [
+    "Exercise 2E, studies and work",
+    2052.07
+   ],
+   [
+    "Exam role play",
+    2124.31
+   ]
+  ]
+ },
+ {
+  "id": "day-3",
+  "day": 3,
+  "title": "Family, likes and questions",
+  "audio": "audio/day-3.mp3",
+  "duration": 2534.1,
+  "chapters": [
+   [
+    "Introduction",
+    0.0
+   ],
+   [
+    "Warm-up from Day 2",
+    42.24
+   ],
+   [
+    "Articles, the and a",
+    164.18
+   ],
+   [
+    "Family",
+    326.16
+   ],
+   [
+    "My, your, his or her",
+    610.45
+   ],
+   [
+    "Describing people",
+    851.58
+   ],
+   [
+    "Saying no, ne and pas",
+    1054.51
+   ],
+   [
+    "Free time",
+    1230.16
+   ],
+   [
+    "Likes and dislikes",
+    1418.28
+   ],
+   [
+    "Asking questions",
+    1584.38
+   ],
+   [
+    "Exercise 3A, my family",
+    1927.51
+   ],
+   [
+    "Exercise 3B, make it negative",
+    2008.61
+   ],
+   [
+    "Exercise 3C, find the question",
+    2088.16
+   ],
+   [
+    "Exam role play",
+    2194.4
+   ]
+  ]
+ },
+ {
+  "id": "day-4",
+  "day": 4,
+  "title": "Time, places, and your first listening test",
+  "audio": "audio/day-4.mp3",
+  "duration": 3076.4,
+  "chapters": [
+   [
+    "Introduction",
+    0.0
+   ],
+   [
+    "Warm-up from Day 3",
+    41.63
+   ],
+   [
+    "Four irregular verbs",
+    152.41
+   ],
+   [
+    "The near future",
+    478.23
+   ],
+   [
+    "To the, au, à la, à l' or aux",
+    615.11
+   ],
+   [
+    "Telling the time",
+    800.42
+   ],
+   [
+    "Days, months and seasons",
+    1133.31
+   ],
+   [
+    "Daily routine",
+    1482.07
+   ],
+   [
+    "Places and directions",
+    1751.92
+   ],
+   [
+    "The weather",
+    2063.86
+   ],
+   [
+    "Exercise 4A, what time is it",
+    2166.62
+   ],
+   [
+    "Exercise 4B, four irregular verbs",
+    2245.97
+   ],
+   [
+    "Exercise 4C, au, à la, à l' or aux",
+    2360.52
+   ],
+   [
+    "Exercise 4D, near future",
+    2433.11
+   ],
+   [
+    "Listening test",
+    2497.48
+   ],
+   [
+    "Exam role play",
+    2734.75
+   ]
+  ]
+ },
+ {
+  "id": "day-5",
+  "day": 5,
+  "title": "Shops, cafés, and your first reading test",
+  "audio": "audio/day-5.mp3",
+  "duration": 2595.6,
+  "chapters": [
+   [
+    "Introduction",
+    0.0
+   ],
+   [
+    "Warm-up from Day 4",
+    44.31
+   ],
+   [
+    "Some, du, de la, de l' and des",
+    145.32
+   ],
+   [
+    "Want, can and must",
+    347.64
+   ],
+   [
+    "This and these",
+    639.25
+   ],
+   [
+    "Where adjectives go",
+    750.02
+   ],
+   [
+    "Food and drink",
+    849.9
+   ],
+   [
+    "In a shop",
+    1159.12
+   ],
+   [
+    "Clothes and colours",
+    1407.63
+   ],
+   [
+    "Exercise 5A, du, de la, de l', des or de",
+    1653.83
+   ],
+   [
+    "Exercise 5B, want, can and must",
+    1751.52
+   ],
+   [
+    "Exercise 5C, ce, cet, cette or ces",
+    1845.72
+   ],
+   [
+    "Exercise 5D, the shop dialogue",
+    1914.28
+   ],
+   [
+    "Reading test practice",
+    2026.16
+   ],
+   [
+    "Exam role play",
+    2237.1
+   ]
+  ]
+ },
+ {
+  "id": "day-6",
+  "day": 6,
+  "title": "Travel, health, past experiences, and writing",
+  "audio": "audio/day-6.mp3",
+  "duration": 2610.7,
+  "chapters": [
+   [
+    "Introduction",
+    0.0
+   ],
+   [
+    "Warm-up from Day 5",
+    42.59
+   ],
+   [
+    "Joining ideas",
+    135.93
+   ],
+   [
+    "The past with avoir",
+    284.6
+   ],
+   [
+    "The past with être",
+    646.83
+   ],
+   [
+    "It hurts",
+    935.06
+   ],
+   [
+    "Invitations and messages",
+    1057.65
+   ],
+   [
+    "Health and home",
+    1250.53
+   ],
+   [
+    "Travel",
+    1454.65
+   ],
+   [
+    "Exercise 6A, correct the mistake",
+    1681.62
+   ],
+   [
+    "Exercise 6B, say it in the past",
+    1828.26
+   ],
+   [
+    "Exercise 6C, at the doctor's",
+    1934.89
+   ],
+   [
+    "Exercise 6D, join the sentences",
+    1997.64
+   ],
+   [
+    "Exercise 6E, write 40 words",
+    2064.23
+   ],
+   [
+    "Exam role play",
+    2258.89
+   ]
+  ]
+ },
+ {
+  "id": "day-7",
+  "day": 7,
+  "title": "Review and practice exam",
+  "audio": "audio/day-7.mp3",
+  "duration": 2050.5,
+  "chapters": [
+   [
+    "Introduction",
+    0.0
+   ],
+   [
+    "Quick check, Day 1",
+    47.87
+   ],
+   [
+    "Quick check, Day 2",
+    195.24
+   ],
+   [
+    "Quick check, Day 3",
+    351.14
+   ],
+   [
+    "Quick check, Day 4",
+    487.59
+   ],
+   [
+    "Quick check, Day 5",
+    641.31
+   ],
+   [
+    "Quick check, Day 6",
+    753.1
+   ],
+   [
+    "Typical mistakes",
+    877.39
+   ],
+   [
+    "Practice exam, listening",
+    1020.26
+   ],
+   [
+    "Practice exam, interview",
+    1263.88
+   ],
+   [
+    "Practice exam, asking questions",
+    1474.64
+   ],
+   [
+    "Practice exam, role plays",
+    1579.73
+   ],
+   [
+    "Practice exam, writing",
+    1769.12
+   ],
+   [
+    "Before the exam",
+    1930.82
+   ]
+  ]
+ },
+ {
+  "id": "survival",
+  "day": null,
+  "title": "Survival French",
+  "audio": "audio/survival.mp3",
+  "duration": 2713.1,
+  "chapters": [
+   [
+    "Introduction",
+    0.0
+   ],
+   [
+    "Greetings and polite words",
+    38.3
+   ],
+   [
+    "When you don't understand",
+    270.25
+   ],
+   [
+    "Talking about yourself",
+    473.27
+   ],
+   [
+    "Numbers",
+    812.13
+   ],
+   [
+    "Shopping",
+    1158.22
+   ],
+   [
+    "Signs and places",
+    1467.1
+   ],
+   [
+    "Finding your way",
+    1737.42
+   ],
+   [
+    "Tickets and time",
+    2022.78
+   ],
+   [
+    "Eating and drinking",
+    2193.85
+   ],
+   [
+    "Role play, lost in town",
+    2344.22
+   ],
+   [
+    "Role play, at the market",
+    2425.22
+   ],
+   [
+    "Role play, at the restaurant",
+    2510.12
+   ],
+   [
+    "Role play, meeting someone",
+    2586.24
+   ]
+  ]
+ }
+]

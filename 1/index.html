@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>French A1 audio guides</title>
+<meta name="claude:search" content="Audio course player for French A1 lessons, one guide per day. Pick a day, play the lesson, jump between chapters, change the speed, and follow the script with the French answers shown or hidden. Styled like a Paris Métro station, with a blue enamel sign and each day drawn as a line of stops. Also: podcast player, language lesson, audiobook.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23123a9c'/%3E%3Cpath d='M12 9l12 7-12 7z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e1220);--ink:light-dark(#10182e,#eef1fa);--soft:light-dark(#56607a,#a9b3cd);--rule:light-dark(#d9deea,#2a3350);--blue:#123a9c;--fr:light-dark(#123a9c,#9db8ff);--tile:light-dark(#f4f3ec,#232a40);--grout:light-dark(#cfcdc0,#141a2b);--line:#ffcd00;--on:#10182e}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+.band{padding-inline:max(5vw,16px)}.in{max-width:1160px;margin:auto}
+button,select{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--fr);outline-offset:2px}
+header{padding-block:20px 16px}
+h1{font-size:22px;line-height:1.1;margin:0 0 14px;font-weight:800}
+#days{display:flex;flex-wrap:wrap;gap:10px}
+#days a{display:flex;align-items:center;justify-content:center;min-width:46px;height:46px;padding:0 13px;border-radius:23px;background:var(--c);color:var(--o);font-weight:800;font-size:20px;text-decoration:none}
+#days a[aria-current]{box-shadow:0 0 0 3px var(--bg),0 0 0 6px var(--ink)}
+#wall{padding-block:clamp(36px,7vw,84px);background:
+ linear-gradient(#fff4,#0000 40%),
+ repeating-linear-gradient(90deg,var(--grout) 0 2px,#0000 2px 72px),
+ repeating-linear-gradient(var(--grout) 0 2px,var(--tile) 2px 36px)}
+#plate{background:var(--blue);color:#fff;border:5px solid #fff;outline:3px solid #0c2768;box-shadow:0 10px 0 -2px #0003;padding:clamp(20px,4vw,44px) clamp(18px,4vw,48px);text-align:center;max-width:920px;margin:auto}
+#plate p{margin:0;font-size:17px}
+#plate h2{margin:8px 0 10px;font-size:clamp(30px,6vw,52px);line-height:1.05;font-weight:800;text-wrap:balance;overflow-wrap:anywhere}
+main{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,5vw,72px);padding-block:36px 48px}
+h3{font-size:24px;line-height:1.15;margin:0 0 6px;font-weight:800}
+.sub{color:var(--soft);margin:0 0 14px}
+ol{list-style:none;margin:0;padding:0}
+#stops button{position:relative;display:flex;gap:12px;align-items:baseline;width:100%;min-height:46px;padding:10px 8px 10px 40px;border:0;background:none;text-align:left}
+#stops button::before{content:"";position:absolute;left:10px;top:0;bottom:0;width:10px;background:var(--line)}
+#stops li:first-child button::before{top:22px;border-radius:5px 5px 0 0}#stops li:last-child button::before{bottom:auto;height:24px}
+#stops button::after{content:"";position:absolute;left:5px;top:12px;width:20px;height:20px;border-radius:50%;background:var(--bg);border:4px solid var(--ink)}
+#stops button[aria-current]{font-weight:800}#stops button[aria-current]::after{background:var(--ink)}
+#stops button:hover span{text-decoration:underline}
+#stops span{flex:1}#stops time{color:var(--soft);font-weight:400;font-variant-numeric:tabular-nums}
+.check{display:flex;gap:10px;align-items:center;min-height:44px;cursor:pointer}.check input{width:22px;height:22px;accent-color:var(--blue)}
+#script p{margin:0 0 8px;max-width:65ch}#script .f{color:var(--fr);font-weight:600;font-size:18px}
+#script i{color:var(--fr);font-style:normal;font-weight:600}
+#script .p{display:inline-block;background:var(--line);color:var(--on);font-weight:600;font-size:14px;border-radius:14px;padding:2px 12px}
+#script button.f{display:block;border:1px dashed var(--soft);background:none;border-radius:6px;padding:9px 14px;min-height:44px;margin:0 0 8px;color:var(--soft);font-size:16px}
+#bar{position:sticky;bottom:0;background:var(--blue);color:#fff;padding-block:10px max(10px,env(safe-area-inset-bottom,0px))}
+#bar .in{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:6px 18px;align-items:center}
+#bar button,#bar select{height:46px;min-width:46px;border:0;border-radius:23px;background:#ffffff22;color:#fff;font-weight:600;padding:0 12px}
+#bar option{color:#10182e;background:#fff}
+#bar :focus-visible{outline-color:#fff}
+#keys{display:flex;gap:8px}#bar #play{background:#fff;color:var(--blue);width:54px;padding:0;display:grid;place-items:center}
+#seek{width:100%;height:30px;margin:0;accent-color:#fff;cursor:pointer}
+#time{display:flex;justify-content:space-between;gap:12px;font-size:14px;font-variant-numeric:tabular-nums;line-height:1.2}
+#msg{margin:0;font-weight:600}#msg:empty{display:none}
+footer{padding-block:0 32px;color:var(--soft)}footer a{color:var(--fr)}
+@media(max-width:760px){main{grid-template-columns:minmax(0,1fr)}#bar .in{grid-template-columns:1fr auto}#track{grid-column:1/-1;order:-1}}
+</style></head><body>
+<header class="band"><div class="in"><h1>French A1 audio guides</h1><nav id="days" aria-label="Choose a day"></nav></div></header>
+<section id="wall" class="band"><div id="plate"><p id="guide">Loading the lessons</p><h2 id="now">Bonjour !</h2><p id="next"></p></div></section>
+<div class="band"><main class="in">
+<section><h3 id="title"></h3><p class="sub" id="length"></p><ol id="stops"></ol></section>
+<section><h3>Script</h3><p class="sub" id="where"></p>
+<label class="check"><input type="checkbox" id="hide"> Hide the French until I tap it</label><div id="script"></div></section>
+</main></div>
+<footer class="band"><div class="in" id="foot"><a id="dl" download>Download this lesson as an MP3</a></div></footer>
+<div id="bar" class="band"><div class="in">
+<div id="keys"><button id="back" aria-label="Back 10 seconds">−10</button><button id="play" aria-label="Play"></button><button id="fwd" aria-label="Forward 10 seconds">+10</button></div>
+<div id="track"><input id="seek" type="range" min="0" max="1" step="1" value="0" aria-label="Position in the lesson"><div id="time"><span id="cur">0:00</span><p id="msg" role="status"></p><span id="dur"></span></div></div>
+<select id="speed" aria-label="Speed"><option value=".75">0.75×</option><option value=".9">0.9×</option><option value="1" selected>1×</option><option value="1.15">1.15×</option><option value="1.3">1.3×</option></select>
+</div></div>
+<audio id="a" preload="metadata"></audio>
+<script>
+{
+const $=i=>document.getElementById(i),a=$('a');
+// Colours of Paris Métro lines, in order, with the text colour each one needs
+const LINES=[['#ffcd00','#10182e'],['#0a5cc7','#fff'],['#9b9842','#10182e'],['#c04191','#fff'],['#f28e42','#10182e'],['#83c491','#10182e'],['#f3a4ba','#10182e'],['#ceadd2','#10182e'],['#d5c900','#10182e'],['#e3b32a','#10182e'],['#8d5e2a','#fff'],['#00814f','#fff'],['#98d4e2','#10182e'],['#662483','#fff']];
+const ICON={play:'<svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4l14 8-14 8z"/></svg>',pause:'<svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>'};
+let guides=[],g=null,script=[],ch=-1,want=null,wantPlay=false,blobUrl=null,saved={};
+try{saved=JSON.parse(localStorage.getItem('french-a1')||'{}')}catch{}
+const save=()=>{try{localStorage.setItem('french-a1',JSON.stringify(saved))}catch{}};
+const mmss=s=>{s=Math.max(0,Math.floor(s));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
+const el=(tag,text,cls)=>{const e=document.createElement(tag);if(text!=null)e.textContent=text;if(cls)e.className=cls;return e};
+const name=x=>x.day?'Day '+x.day:x.title;
+const pos=()=>want??a.currentTime;
+
+function drawScript(){
+  const box=$('script');box.replaceChildren();
+  const hide=$('hide').checked;
+  for(const [k,t] of script[ch]||[]){
+    if(k==='p'){const d=el('p');d.append(el('span','Your turn, '+t+' seconds','p'));box.append(d)}
+    else if(k==='f'){
+      if(!hide){const p=el('p',t,'f');p.lang='fr';box.append(p);continue}
+      const b=el('button','Show the French','f');
+      b.onclick=()=>{const p=el('p',t,'f');p.lang='fr';p.tabIndex=-1;b.replaceWith(p);p.focus({preventScroll:true})};box.append(b)}
+    else{const p=el('p');t.split(/\*([^*]+)\*/).forEach((s,i)=>{if(!s)return;const n=i%2?el('i',s):s;if(i%2)n.lang='fr';p.append(n)});box.append(p)}
+  }
+}
+function setChapter(i){
+  if(i===ch)return;ch=i;
+  const c=g.chapters;$('now').textContent=c[i][0];$('where').textContent=c[i][0];
+  $('next').textContent=c[i+1]?'Next stop: '+c[i+1][0]:'End of the line';
+  [...$('stops').querySelectorAll('button')].forEach((b,j)=>j===i?b.setAttribute('aria-current','true'):b.removeAttribute('aria-current'));
+  drawScript();
+  if('mediaSession'in navigator&&window.MediaMetadata)navigator.mediaSession.metadata=new MediaMetadata({title:c[i][0],artist:'French A1',album:name(g)});
+}
+function tick(){
+  if(!g)return;const t=pos();
+  $('seek').value=t;$('seek').setAttribute('aria-valuetext',mmss(t));$('cur').textContent=mmss(t);
+  let i=0;while(i+1<g.chapters.length&&g.chapters[i+1][1]<=t+.05)i++;
+  setChapter(i);
+}
+function apply(){ // runs once the browser knows the file; some hosts can't seek a stream, so load it whole there
+  if(want===null)return;
+  const s=a.seekable;
+  if(want>0&&!(s.length&&s.end(s.length-1)>=want-1)&&!a.src.startsWith('blob:'))return whole();
+  a.currentTime=Math.min(want,g.duration-.5);want=null;
+  if(wantPlay)start();
+}
+async function whole(){
+  const mine=g;$('msg').textContent='Loading the audio';a.removeAttribute('src');a.load();
+  try{
+    const r=await fetch(g.audio,{cache:'no-store'});if(!r.ok)throw 0;
+    const b=await r.blob();if(mine!==g)return;
+    blobUrl=URL.createObjectURL(new Blob([b],{type:'audio/mpeg'}));a.src=blobUrl;a.playbackRate=+$('speed').value;$('msg').textContent='';
+  }catch{if(mine===g)$('msg').textContent='The audio did not load. Reload the page.'}
+}
+function start(){a.playbackRate=+$('speed').value;a.play().then(()=>wantPlay=false,e=>{if(e.name==='NotAllowedError'){wantPlay=false;$('msg').textContent='Press play to start'}})}
+function go(t,play){
+  want=Math.max(0,Math.min(t,g.duration-.5));if(play)wantPlay=true;
+  if(play&&a.readyState<1&&a.hasAttribute('src'))a.play().catch(()=>{});
+  if(a.readyState>=1)apply();tick();
+}
+async function open(id){
+  const x=guides.find(y=>y.id===id)||guides.find(y=>y.id===saved.last)||guides[0];
+  if(x===g)return;
+  a.pause();if(blobUrl){URL.revokeObjectURL(blobUrl);blobUrl=null}
+  g=x;ch=-1;script=[];wantPlay=false;$('msg').textContent='';
+  const [c,o]=LINES[(x.day?x.day-1:13)%LINES.length];
+  document.documentElement.style.setProperty('--line',c);document.documentElement.style.setProperty('--on',o);
+  [...$('days').children].forEach(l=>l.hash==='#'+x.id?l.setAttribute('aria-current','page'):l.removeAttribute('aria-current'));
+  $('guide').textContent=x.day?'French A1, day '+x.day:'French audio guide';
+  $('title').textContent=x.title;$('length').textContent=Math.round(x.duration/60)+' minutes, '+x.chapters.length+' stops';
+  $('stops').replaceChildren(...x.chapters.map(([t,s],i)=>{
+    const li=el('li'),b=el('button');b.append(el('span',t),el('time',mmss(s)));b.onclick=()=>go(s,true);li.append(b);return li}));
+  $('seek').max=x.duration;$('dur').textContent=mmss(x.duration);$('dl').href=x.audio;
+  a.src=x.audio;const t=saved[x.id]||0;want=t<x.duration-5?t:0;tick();
+  saved.last=x.id;save();
+  try{const r=await fetch('scripts/'+x.id+'.json');if(!r.ok)throw 0;const s=await r.json();if(g===x){script=s;drawScript()}}
+  catch{if(g===x)$('script').textContent='The script did not load. The audio still works.'}
+}
+$('play').innerHTML=ICON.play;
+$('play').onclick=()=>{if(!g)return;$('msg').textContent='';if(!a.paused){a.pause();return}wantPlay=true;if(want===null)start();else{if(a.readyState>=1)apply();else if(a.hasAttribute('src'))a.play().catch(()=>{})}};
+$('back').onclick=()=>g&&go(pos()-10);$('fwd').onclick=()=>g&&go(pos()+10);
+$('seek').oninput=e=>g&&go(+e.target.value);
+$('speed').onchange=()=>{a.playbackRate=+$('speed').value;saved.speed=$('speed').value;save()};
+$('hide').onchange=()=>{saved.hide=$('hide').checked;save();drawScript()};
+a.onloadedmetadata=()=>{a.playbackRate=+$('speed').value;apply()};
+a.ontimeupdate=()=>{if(want!==null||!g)return;tick();saved[g.id]=Math.floor(a.currentTime);save()};
+a.onplay=()=>{$('play').innerHTML=ICON.pause;$('play').setAttribute('aria-label','Pause')};
+a.onpause=()=>{$('play').innerHTML=ICON.play;$('play').setAttribute('aria-label','Play')};
+a.onended=()=>{saved[g.id]=0;save()};
+a.onerror=()=>{if(g&&a.hasAttribute('src')&&!a.src.startsWith('blob:')){want??=0;whole()}};
+addEventListener('hashchange',()=>open(location.hash.slice(1)));
+addEventListener('keydown',e=>{if(e.target.closest('button,input,select,a')||e.ctrlKey||e.metaKey||e.altKey)return;
+  if(e.key===' '){e.preventDefault();$('play').click()}if(e.key==='ArrowLeft')$('back').click();if(e.key==='ArrowRight')$('fwd').click()});
+if('mediaSession'in navigator)for(const [k,f] of [['play',()=>$('play').click()],['pause',()=>a.pause()],['seekbackward',()=>$('back').click()],['seekforward',()=>$('fwd').click()],
+  ['previoustrack',()=>go(g.chapters[Math.max(0,ch-1)][1],true)],['nexttrack',()=>g.chapters[ch+1]&&go(g.chapters[ch+1][1],true)]])try{navigator.mediaSession.setActionHandler(k,f)}catch{}
+if(self!==top)$('foot').hidden=true; // embedded viewers block downloads
+if(saved.speed)$('speed').value=saved.speed;$('hide').checked=!!saved.hide;
+fetch('guides.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{
+  guides=d;
+  $('days').replaceChildren(...d.map(x=>{const l=el('a',x.day||x.title);l.href='#'+x.id;l.title=name(x)+(x.day?': '+x.title:'');if(x.day)l.setAttribute('aria-label',l.title);
+    const [c,o]=LINES[(x.day?x.day-1:13)%LINES.length];l.style.setProperty('--c',c);l.style.setProperty('--o',o);return l}));
+  open(location.hash.slice(1));
+}).catch(()=>{$('guide').textContent='The lessons did not load. Reload the page.'});
+}
+</script></body></html>
